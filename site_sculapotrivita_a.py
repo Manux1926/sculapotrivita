@@ -252,3 +252,8 @@ _CARD_GIFT = '<a class="c" href="/cadou-bricolaj-craciun.html"><span class="tag"
 for _p in _s.SITE['pages']:
     if _p['slug'] == 'index' and '/cadou-bricolaj-craciun.html' not in _p['body']:
         _p['body'] = _p['body'].replace('<div class="cards">\n', '<div class="cards">\n' + _CARD_GIFT, 1)
+
+
+# --- 2 dic 2026: model RoboAsig: caseta de oferta sus duce la unealta site-ului
+import site_sculapotrivita as _s_top
+_s_top.SITE['top_offer'] = {'text': '<b>Ce platformă de acumulatori alegi?</b> Răspunde la 3 întrebări și vezi recomandarea.', 'href': '/selector-platforma-acumulatori.html', 'btn': 'Vezi recomandarea'}

@@ -276,3 +276,57 @@ for _x in _p_aff.PRODUCTS:
     if _u['img']:
         _x['img'], _x['img_credit'] = _u['img'], _u['img_credit']
     _x['meta'] = _x.get('meta', '').replace(_u['old'], _u['price'].split(' (')[0])
+
+
+# --- 4 dic 2026: portada escaparate (build.py showcase) cu 3 mașini, toate cu link de afiliere
+import site_sculapotrivita as _s_show
+for _x in _p_aff.PRODUCTS:
+    if _x['slug'] == 'bosch-easydrill-18v-40':
+        _x['keys'] = [('Cuplu', '40 Nm'), ('Turație', '1.630 rpm'), ('Acumulatori', '2 (în kitul de la Dwyn)'), ('Platformă', 'Bosch 18V (verde)')]
+    if _x['slug'] == 'dewalt-dcd709m2t':
+        _x['tagline'] = 'Percuție, 65 Nm și doi acumulatori de 4 Ah: cel mai bun raport pentru casă și renovări.'
+_SVG = """<svg class="xh-svg" viewBox="0 0 900 420" role="img" aria-label="Animație: o mașină de găurit înșurubează un șurub într-o scândură">
+<defs><linearGradient id="xwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58b4e"/><stop offset="1" stop-color="#8a5a2b"/></linearGradient></defs>
+<rect x="80" y="300" width="740" height="70" rx="6" fill="url(#xwood)"/><path d="M90 320h720M90 345h720" stroke="#7a4c22" stroke-width="2" opacity=".5"/>
+<g class="xd-screw"><rect x="438" y="214" width="24" height="10" rx="3" fill="#cfd5dc"/><rect x="444" y="224" width="12" height="80" fill="#aab3bf"/><path d="M444 236l12 6M444 250l12 6M444 264l12 6M444 278l12 6M444 292l12 6" stroke="#7d8794" stroke-width="2"/></g>
+<g class="xd-drill"><rect x="395" y="60" width="110" height="74" rx="18" fill="#f2b705"/><rect x="395" y="60" width="60" height="74" rx="18" fill="#1f1f1f"/>
+<rect x="430" y="130" width="40" height="120" rx="14" fill="#1f1f1f"/><rect x="420" y="240" width="60" height="44" rx="8" fill="#2b2b2b"/><rect x="430" y="246" width="40" height="8" rx="3" class="xd-bat"/>
+<rect x="505" y="82" width="46" height="30" rx="8" fill="#3a3a3a"/><g class="xd-chuck"><rect x="551" y="86" width="28" height="22" rx="4" fill="#9aa3ad"/><line x1="556" y1="86" x2="556" y2="108" stroke="#5f6873" stroke-width="3"/><line x1="566" y1="86" x2="566" y2="108" stroke="#5f6873" stroke-width="3"/></g></g>
+<g class="xd-dust" fill="#d9b48a"><circle cx="430" cy="296" r="3"/><circle cx="470" cy="294" r="2.5"/><circle cx="445" cy="290" r="2"/><circle cx="460" cy="298" r="2"/></g>
+<text class="xd-cap" x="660" y="200" text-anchor="middle">90 Nm</text><text class="xd-cap2" x="660" y="228" text-anchor="middle">DeWalt DCD805P2T</text>
+</svg>"""
+_s_show.SITE['showcase'] = {
+    'acc': '#e26a2c', 'glow': '#ffb26b', 'hero_bg': '#2d3142',
+    'eyebrow': 'Mașini de găurit și înșurubat cu acumulator 2026', 'h1': 'Trei mașini. Fiecare la locul ei.',
+    'sub': 'Pentru mobilă, pentru renovări sau pentru lucru greu. Fără liste lungi: doar ce merită cumpărat.',
+    'cta1': ('Vezi cele 3 mașini', '#gama'), 'cta2': ('Ce platformă alegi?', '/selector-platforma-acumulatori.html'),
+    'svg': _SVG,
+    'css': """.xd-drill{animation:xdd 6s ease-in-out infinite}.xd-screw{animation:xds 6s ease-in-out infinite}.xd-chuck{transform-origin:565px 97px;animation:xdc .25s linear infinite}
+.xd-dust{opacity:0;animation:xdust 6s infinite}.xd-bat{fill:#3ff2b0;transform-origin:430px 0;animation:xdb 6s infinite}
+.xd-cap{font:800 54px Inter,system-ui,sans-serif;fill:#ffb26b;opacity:0;animation:xdt 6s infinite}.xd-cap2{font:600 18px Inter,system-ui,sans-serif;fill:#a1a1a6;opacity:0;animation:xdt 6s infinite}
+@keyframes xdd{0%,10%{transform:translateY(-40px)}55%,70%{transform:translateY(40px)}95%,100%{transform:translateY(-40px)}}
+@keyframes xds{0%,10%{transform:translateY(0)}55%,70%{transform:translateY(80px)}75%,100%{transform:translateY(0)}}
+@keyframes xdc{0%{transform:scaleY(1)}50%{transform:scaleY(.6)}100%{transform:scaleY(1)}}@keyframes xdust{0%,20%{opacity:0}35%,60%{opacity:1}70%,100%{opacity:0}}
+@keyframes xdb{0%,10%{transform:scaleX(1)}70%{transform:scaleX(.8)}100%{transform:scaleX(1)}}@keyframes xdt{0%,40%{opacity:0}55%,90%{opacity:1}100%{opacity:0}}
+.xd-drill,.xd-screw{transform-box:view-box}""",
+    'nav': [('#galerie', 'Pe scurt'), ('#cifre', 'Cuplu'), ('#gama', 'Cele 3 mașini'), ('#fata-in-fata', 'Față în față'), ('#situatii', 'Ghiduri'), ('#compara', 'Comparator')],
+    'gallery_h': 'Pe scurt.', 'gallery_p': 'De la rafturi și mobilă până la găuri în beton. Glisează.',
+    'gallery': [('bosch-easydrill-18v-40', '40 Nm.', 'Mobilă, rafturi și reparații prin casă.'),
+                ('dewalt-dcd709m2t', '65 Nm.', 'Percuție și doi acumulatori de 4 Ah, pentru renovări.'),
+                ('dewalt-dcd805p2t', '90 Nm.', 'Pentru lucru greu, zi de zi.')],
+    'stats_h': 'Cuplul spune tot.', 'stats_p': 'Cu cât e mai mare, cu atât intră mai ușor șuruburile lungi și burghiele mari.',
+    'stats': [('40', 'Nm', 'Bosch EasyDrill 18V-40', 'mobilă, rafturi, holșuruburi mici'), ('65', 'Nm', 'DeWalt DCD709M2T', 'renovări, găuri în cărămidă'),
+              ('90', 'Nm', 'DeWalt DCD805P2T', 'lucru greu, burghie mari'), ('5', 'Ah', 'acumulatorii DCD805P2T', 'doi, în pachet')],
+    'stats_note': 'Cuplul maxim e cel declarat de producător. Pentru găuri în beton armat îți trebuie oricum un ciocan rotopercutor, nu o mașină cu percuție.',
+    'stats_cta': ('Autofiletantă sau rotopercutor?', '/bormasina-autofiletanta-sau-rotopercutor.html'),
+    'line_h': 'Cele 3 mașini.', 'line_p': 'Am păstrat doar ce merită, câte una pentru fiecare tip de utilizare.',
+    'line': [('bosch-easydrill-18v-40', '40 Nm'), ('dewalt-dcd709m2t', '65 Nm'), ('dewalt-dcd805p2t', '90 Nm')],
+    'cmp_h': 'Pentru casă sau pentru lucru?', 'cmp_p': 'Cea mai populară și cea mai puternică, față în față.',
+    'cmp': [('dewalt-dcd709m2t', [('Cuplu', '65 Nm'), ('Acumulatori', '2 × 4 Ah'), ('Percuție', 'da'), ('Motor', 'fără perii'), ('Pentru', 'casă, renovări')]),
+            ('dewalt-dcd805p2t', [('Cuplu', '90 Nm'), ('Acumulatori', '2 × 5 Ah'), ('Percuție', 'da'), ('Motor', 'fără perii'), ('Pentru', 'lucru zilnic, greu')])],
+    'sit_h': 'Întrebările de dinainte de cumpărare.', 'sit_p': 'Ghidurile care te scapă de o alegere greșită.',
+    'sit': [('/bormasina-pentru-casa.html', '🏠', 'Ce bormașină îți trebuie acasă', 'Fără să plătești pentru ce nu folosești.', '#2d3142', '#11131b'),
+            ('/platforme-acumulatori-18v.html', '🔋', 'Platforme de acumulatori 18V', 'De ce contează mai mult decât mașina.', '#4f5d75', '#1c2230'),
+            ('/brushless-ah-volti-explicate.html', '⚙️', 'Brushless, Ah și volți', 'Explicate pe înțeles.', '#8a3b12', '#2b1206'),
+            ('/cadou-bricolaj-craciun.html', '🎁', 'Cadouri de bricolaj', 'Idei de Crăciun pe bugete.', '#6b1d2a', '#22080d')],
+}

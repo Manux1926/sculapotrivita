@@ -257,3 +257,22 @@ for _p in _s.SITE['pages']:
 # --- 2 dic 2026: model RoboAsig: caseta de oferta sus duce la unealta site-ului
 import site_sculapotrivita as _s_top
 _s_top.SITE['top_offer'] = {'text': '<b>Ce platformă de acumulatori alegi?</b> Răspunde la 3 întrebări și vezi recomandarea.', 'href': '/selector-platforma-acumulatori.html', 'btn': 'Vezi recomandarea'}
+
+
+# --- 4 dic 2026: linkuri de afiliere Profitshare (site aprobat 4 dic) + fotografii de produs de la magazin
+import site_sculapotrivita_p as _p_aff
+_AFF = {
+    'bosch-easydrill-18v-40': {'price': '575 lei (kit cu 2 acumulatori și valiză)', 'price_ron': 575, 'old': '~353 lei', 'link': 'https://l.profitshare.ro/l/17828764', 'link_label': 'Vezi oferta la Dwyn', 'store': 'pagina produsului la Dwyn.ro', 'price_note': 'Preț văzut la Dwyn.ro pe 4 decembrie 2026. Verifică prețul actual.', 'img': 'https://www.dwyn.ro/images/products/img_202503142150/279057/full/robert-bosch-masina-de-gaurit-insurubat-cu-acumulator-bosch-easydrill-18v-40-06039d8005-40-nm-mandrina-rapida-13-mm-1630-rpm-cu-2-acumulatori-incarcator-si-valiza-644127.png', 'img_credit': 'Foto: Dwyn.ro'},
+    'dewalt-dcd709m2t': {'price': '1.337 lei', 'price_ron': 1337, 'old': '~949 lei', 'link': 'https://l.profitshare.ro/l/17828765', 'link_label': 'Vezi oferta la Dwyn', 'store': 'pagina produsului la Dwyn.ro', 'price_note': 'Preț văzut la Dwyn.ro pe 4 decembrie 2026. Verifică prețul actual.', 'img': 'https://www.dwyn.ro/images/products/img_202606122129/479197/full/dewalt-masina-de-gaurit-si-insurubat-compacta-cu-percutie-bormasina-pe-acumulator-dewalt-dcd709m2t-motor-fara-perii-18v-xr-2x-acumulator-4-ah-li-ion-cuplu-65-nm-2-viteze-iluminare-led-incarcator-cutie-1508755.jpg', 'img_credit': 'Foto: Dwyn.ro'},
+    'dewalt-dck266p2': {'price': '1.881 lei', 'price_ron': 1881, 'old': '~1.799 lei', 'link': 'https://l.profitshare.ro/l/17828766', 'link_label': 'Vezi oferta la Dwyn', 'store': 'pagina produsului la Dwyn.ro', 'price_note': 'Preț văzut la Dwyn.ro pe 4 decembrie 2026. Verifică prețul actual.', 'img': 'https://www.dwyn.ro/images/products/img_202508191322/323128/full/dewalt-set-2-scule-profesionale-pe-acumulator-dewalt-dck266p2-18v-motor-fara-perii-masina-de-gaurit-dcd796-masina-de-insurubat-cu-impact-dcf887-2x-acumulator-5-ah-incarcator-rapid-cutie-transport-tsta-870677.jpg', 'img_credit': 'Foto: Dwyn.ro'},
+    'dewalt-dcd805p2t': {'price': '1.693 lei', 'price_ron': 1693, 'old': '~1.832 lei', 'link': 'https://l.profitshare.ro/l/17828767', 'link_label': 'Vezi oferta la Dwyn', 'store': 'pagina produsului la Dwyn.ro', 'price_note': 'Preț văzut la Dwyn.ro pe 4 decembrie 2026. Verifică prețul actual.', 'img': 'https://www.dwyn.ro/images/products/img_202503142150/272799/full/dewalt-masina-de-gaurit-infiletat-cu-percutie-cu-2-acumulatori-dewalt-dcd805p2t-620507.jpg', 'img_credit': 'Foto: Dwyn.ro'},
+}
+for _x in _p_aff.PRODUCTS:
+    _u = _AFF.get(_x['slug'])
+    if not _u:
+        continue
+    for _k in ('price', 'price_ron', 'link', 'link_label', 'store', 'price_note'):
+        _x[_k] = _u[_k]
+    if _u['img']:
+        _x['img'], _x['img_credit'] = _u['img'], _u['img_credit']
+    _x['meta'] = _x.get('meta', '').replace(_u['old'], _u['price'].split(' (')[0])

@@ -330,3 +330,13 @@ _s_show.SITE['showcase'] = {
             ('/brushless-ah-volti-explicate.html', '⚙️', 'Brushless, Ah și volți', 'Explicate pe înțeles.', '#8a3b12', '#2b1206'),
             ('/cadou-bricolaj-craciun.html', '🎁', 'Cadouri de bricolaj', 'Idei de Crăciun pe bugete.', '#6b1d2a', '#22080d')],
 }
+
+# --- 17 dic 2026: enfoque de nicho: bormașină cu acumulator pentru casă
+import site_sculapotrivita as _s_n, site_sculapotrivita_p as _p_n
+_p_n.CFG['title'] = 'Bormașină cu acumulator pentru casă: ce alegi în 2026'
+_p_n.CFG['desc'] = ('Ce bormașină sau autofiletantă cu acumulator îți trebuie pentru casă în 2026: pentru mobilă, rafturi și pereți. '
+                    'Modele Bosch, Makita și DeWalt, cu prețuri și ce acumulator alegi.')
+_p_n.CFG['h1'] = 'Bormașină cu acumulator pentru casă: ce alegi în 2026'
+_s_n.SITE['showcase']['eyebrow'] = 'Bormașini cu acumulator pentru casă'
+_s_n.SITE['showcase']['h1'] = 'Bormașina potrivită pentru casa ta.'
+_s_n.SITE['showcase']['sub'] = 'Pentru mobilă, rafturi sau pereți de beton. Trei mașini care merită banii, fără liste lungi.'
